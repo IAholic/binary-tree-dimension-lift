@@ -31,6 +31,7 @@
 ```bash
 pip install -r requirements.txt
 python3 scripts/lift_experiment.py
+python3 scripts/meaning_experiment.py   # 关于“意义”和“方便思考”的补充实验
 ```
 
 脚本会重新生成 `results/` 和 `figures/` 下的全部文件。本次运行环境：Python 3.13.5、numpy 2.5.5、pillow 13.0.0。没有 pillow 时仍会输出计算结果，只是跳过画图。
@@ -86,6 +87,19 @@ python3 scripts/lift_experiment.py
 - 锥形树固定用三维；双曲方法不增加维度，而是利用双曲空间随半径指数增长的空间。主定义 A 则让维度随深度增加到 D + 1，并且每条边都沿坐标轴方向。
 - 在这次有限的检索中，没有找到“左孩子沿当前轴前进、右孩子沿下一条正交轴前进”这一具体规则的记载。因此目前把它看作**已有思路的一种具体而简单的实现**，不宣称是全新方法。
 
+## 向高维扩展的意义，以及能否方便思考
+
+> 我倒是想知道这种向高维扩展的意义是什么，能不能为思考提供方便啥的，我觉得这种探究很有意思就想着你去研究然后放到github去
+
+详细讨论见 [docs/meaning.md](docs/meaning.md)。简要结论：
+
+- **作为记录方式，有一个清楚的意义**：主定义 A 的坐标就是从根到该节点的路径的另一种写法，可以按固定规则直接读回路径。深度 2 到 10 的全部节点都能从完整坐标正确读回。
+- **作为在脑子里想象整棵树的图形，目前没有证据表明它更方便。** 深度 10 需要 11 个维度。只看前两个坐标轴时，2047 个节点中只有约 1.0% 能由位置唯一确定；只看前三个坐标轴时约 5.4%。PCA 投影不会让节点完全重合，但深度 10 时最近两节点距离被压到 0.0002。
+- **左右不对应固定方向**：在 A 中，同一个方向既可能是左孩子边，也可能是右孩子边。深度 10 时，左孩子边用到 10 个方向，右孩子边用到 10 个方向，其中 9 个方向两者都用。
+- **几何上分得开，不等于脑子里更容易。** 已有用户研究表明，三维显示的效果取决于深度线索和任务；锥形树的评估中，查找更慢，但使用者主观上觉得结构感更好。要回答“是否方便思考”，需要针对具体任务的人类实验，目前还没有做。
+
+补充实验：`python3 scripts/meaning_experiment.py`。结果在 `results/meaning_*.csv`，图为 `figures/path_readable_vs_projection_depth4.png`。
+
 ## 局限
 
 - 原话有不止一种理解。主定义 A 是其中一种选择：左孩子留下、右孩子抬升；“留下”指沿当前轴前进，而不是位置不变。
@@ -101,7 +115,7 @@ python3 scripts/lift_experiment.py
 2. 研究变体 C 为什么在实验中让非父子节点的最小距离达到 √2，并尝试证明。
 3. 加入双曲布局作为对比，看看“加维度”和“弯曲空间”哪种更能把分支分开。
 4. 尝试更好的高维到低维的显示方式，例如交互式旋转、按维度切片、用颜色表示额外的维度。
-5. 如果关心“人是否更容易理解”，需要设计小的用户实验，而不能只看距离。
+5. 如果关心“人是否更容易理解”，需要设计小的用户实验，而不能只看距离。具体任务建议见 [docs/meaning.md](docs/meaning.md) 第 4 节。
 
 ## 文件
 
@@ -110,6 +124,8 @@ python3 scripts/lift_experiment.py
 | `README.md` | 本文件 |
 | `docs/definition.md` | 定义、坐标公式、不重合的证明、其他读法 |
 | `docs/related-work.md` | 与已有工作的关系和来源链接 |
+| `docs/meaning.md` | 向高维扩展的意义，以及能否方便思考 |
+| `scripts/meaning_experiment.py` | 补充实验：路径可读性、方向、投影后的信息 |
 | `scripts/lift_experiment.py` | 生成坐标、计算指标、画图 |
 | `results/summary.md` | 实验结果摘要 |
 | `results/dimensions_and_collisions.csv` | 各规则的维度数与重合情况 |
@@ -118,7 +134,12 @@ python3 scripts/lift_experiment.py
 | `results/coordinates_depth4.csv` | 深度 4 每个节点的坐标 |
 | `results/projection_groups_depth4.csv` | 深度 4 投影图中位置编号与节点的对应 |
 | `results/summary.json` | 上述结果的 JSON 版本 |
-| `figures/*.png` | 三张图 |
+| `results/meaning_decoding.csv` | 从坐标读回路径的成功率 |
+| `results/meaning_information_after_projection.csv` | 各种视图中能唯一确定节点的比例与剩余不确定性 |
+| `results/meaning_directions.csv` | 左右孩子边的方向，以及投影后长度为零的边 |
+| `results/meaning_symbol_counts.csv` | 路径字符串与坐标写法的符号数 |
+| `results/meaning_summary.json` | 补充实验的 JSON 版本 |
+| `figures/*.png` | 四张图 |
 | `requirements.txt` | 依赖 |
 | `LICENSE` | MIT 许可证 |
 
