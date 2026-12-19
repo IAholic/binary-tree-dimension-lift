@@ -130,7 +130,7 @@ python3 scripts/variant_C_and_hyperbolic.py  # 变体 C 检验 + 双曲布局对
 1. 请原作者确认：主定义 A 是否符合当初的想法？“留下”是指继续前进，还是别的意思？（A 仍未作为“已确认的原意”。）
 2. ~~研究变体 C 的 √2 间隔并尝试证明。~~ 已完成：见 [docs/variant_C_proof.md](docs/variant_C_proof.md)。
 3. ~~加入双曲布局对比。~~ 已完成一种庞加莱圆盘构造：见 [docs/hyperbolic_comparison.md](docs/hyperbolic_comparison.md)。还可试不同边长/扇区权重，或 Klein 模型。
-4. 尝试更好的高维到低维的显示方式，例如交互式旋转、按维度切片、用颜色表示额外的维度。
+4. ~~尝试更好的高维到低维的显示方式，例如交互式旋转、按维度切片、用颜色表示额外的维度。~~ 已完成第一轮：见 [docs/display.md](docs/display.md) 和交互页面 [interactive/lift_viewer.html](interactive/lift_viewer.html)。旋转不减少重合；一个颜色值能改善但随深度失效；按全部额外坐标切片能完全分开，但切片数随深度增长。
 5. 如果关心“人是否更容易理解”，需要设计小的用户实验，而不能只看距离。具体任务建议见 [docs/meaning.md](docs/meaning.md) 第 4 节。
 
 ## 文件
@@ -141,11 +141,14 @@ python3 scripts/variant_C_and_hyperbolic.py  # 变体 C 检验 + 双曲布局对
 | `docs/definition.md` | 定义、坐标公式、不重合的证明、其他读法 |
 | `docs/related-work.md` | 与已有工作的关系和来源链接 |
 | `docs/meaning.md` | 向高维扩展的意义，以及能否方便思考 |
+| `docs/display.md` | 颜色、切片与旋转这几种低维显示方式能区分多少节点 |
+| `interactive/lift_viewer.html` | 交互页面：旋转、颜色、切片查看 A 与 C 的低维投影 |
 | `docs/variant_C_proof.md` | 变体 C 不重合与 √2 间隔的证明 |
 | `docs/hyperbolic_comparison.md` | 庞加莱圆盘双曲布局与 A/C/平面的几何对比 |
 | `scripts/meaning_experiment.py` | 补充实验：路径可读性、方向、投影后的信息 |
 | `scripts/lift_experiment.py` | 生成坐标、计算指标、画图 |
 | `scripts/variant_C_and_hyperbolic.py` | 变体 C 检验与双曲对比 |
+| `scripts/display_experiment.py` | 显示方式实验：位置、颜色、切片下的唯一比例与图 |
 | `results/summary.md` | 实验结果摘要 |
 | `results/dimensions_and_collisions.csv` | 各规则的维度数与重合情况 |
 | `results/distances_vs_planar.csv` | 距离指标及与平面布局的对比 |
